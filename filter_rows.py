@@ -62,28 +62,25 @@ def build_spec(spec_text):
     return {"inputs": inputs, "outputs": outputs}
 
 
-def signature(spec):
+def signature_from_tables(n, tables):
     """
-    A fingerprint of WHAT a circuit computes, ignoring signal names and input order.
+    A fingerprint of WHAT a circuit computes, ignoring signal names, input order and
+    output order. `tables` is a list of output truth tables; each table lists the output
+    for every input combination, with the first input as the most significant bit.
     Up to 4 inputs it is exact; for 5-6 inputs it is a strong approximation, which
     may occasionally drop an extra row (harmless).
     """
-    names, outs = spec["inputs"], list(spec["outputs"])
-    n = len(names)
-    rows = reference_table(spec)
-    table = {o: [r[1][o] for r in rows] for o in outs}
-
     if n <= 4:
         best = None
         for perm in itertools.permutations(range(n)):
             columns = []
-            for o in outs:
+            for table in tables:
                 bits = []
                 for combo in itertools.product((0, 1), repeat=n):
                     original = [0] * n
                     for i, p in enumerate(perm):
                         original[p] = combo[i]
-                    bits.append(table[o][int("".join(map(str, original)), 2)])
+                    bits.append(table[int("".join(map(str, original)), 2)])
                 columns.append(tuple(bits))
             candidate = tuple(sorted(columns))
             if best is None or candidate < best:
@@ -91,14 +88,20 @@ def signature(spec):
         return ("exact", n, best)
 
     per_output = []
-    for o in outs:
-        bits = table[o]
+    for table in tables:
         influence = []
         for i in range(n):
             flip = 1 << (n - 1 - i)
-            influence.append(sum(bits[k] != bits[k ^ flip] for k in range(len(bits))))
-        per_output.append((sum(bits), tuple(sorted(influence))))
+            influence.append(sum(table[k] != table[k ^ flip] for k in range(len(table))))
+        per_output.append((sum(table), tuple(sorted(influence))))
     return ("approx", n, tuple(sorted(per_output)))
+
+
+def signature(spec):
+    """Fingerprint of a reference spec (see signature_from_tables)."""
+    rows = reference_table(spec)
+    tables = [[r[1][o] for r in rows] for o in spec["outputs"]]
+    return signature_from_tables(len(spec["inputs"]), tables)
 
 
 def category(reason):
