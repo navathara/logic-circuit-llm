@@ -1,0 +1,50 @@
+{"id": "vault_override", "prompt": "Unlock is 1 only when A is 1 and B is 0", "inputs": ["A", "B"], "outputs": {"Unlock": "(A & (~B))"}}
+{"id": "sensor_disagree", "prompt": "Fault is 1 when P1 and P2 dont match", "inputs": ["P1", "P2"], "outputs": {"Fault": "(P1 ^ P2)"}}
+{"id": "all_clear_bar", "prompt": "Ready is 1 only if F1, F2, F3 are all 0", "inputs": ["F1", "F2", "F3"], "outputs": {"Ready": "(~((F1 | F2) | F3))"}}
+{"id": "invert_status", "prompt": "flip ResetN so Active is 1 when ResetN is 0", "inputs": ["ResetN"], "outputs": {"Active": "(~ResetN)"}}
+{"id": "dual_key_launch", "prompt": "Fire is 1 only when both Officer1 and Officer2 are 1", "inputs": ["Officer1", "Officer2"], "outputs": {"Fire": "(Officer1 & Officer2)"}}
+{"id": "any_door_ajar", "prompt": "Chime is 1 if any of D1, D2, D3, D4 is 1", "inputs": ["D1", "D2", "D3", "D4"], "outputs": {"Chime": "(((D1 | D2) | D3) | D4)"}}
+{"id": "both_rails_good", "prompt": "SyncOK is 1 when V3 and V5 are equal", "inputs": ["V3", "V5"], "outputs": {"SyncOK": "(~(V3 ^ V5))"}}
+{"id": "nand_interlock", "prompt": "Enable stays 1 unless both Overheat and Jam are 1", "inputs": ["Overheat", "Jam"], "outputs": {"Enable": "(~(Overheat & Jam))"}}
+{"id": "three_wire_odd", "prompt": "OddHigh is 1 if odd number of S0, S1, S2 are 1", "inputs": ["S0", "S1", "S2"], "outputs": {"OddHigh": "((S0 ^ S1) ^ S2)"}}
+{"id": "three_and_gate", "prompt": "Out is 1 only when X, Y, Z are all 1", "inputs": ["X", "Y", "Z"], "outputs": {"Out": "((X & Y) & Z)"}}
+{"id": "not_a_or_b", "prompt": "Out is 1 if A is 0 or B is 1", "inputs": ["A", "B"], "outputs": {"Out": "((~A) | B)"}}
+{"id": "both_zero_check", "prompt": "Zero is 1 only when P and Q are both 0", "inputs": ["P", "Q"], "outputs": {"Zero": "(~(P | Q))"}}
+{"id": "three_even_parity", "prompt": "Even is 1 when even count of A, B, C are 1", "inputs": ["A", "B", "C"], "outputs": {"Even": "(~((A ^ B) ^ C))"}}
+{"id": "pass_through_buf", "prompt": "just pass In directly to Out", "inputs": ["In"], "outputs": {"Out": "In"}}
+{"id": "only_c_high", "prompt": "Hit is 1 only when A=0, B=0, and C=1", "inputs": ["A", "B", "C"], "outputs": {"Hit": "(((~A) & (~B)) & C)"}}
+{"id": "two_bit_equal", "prompt": "check if 2-bit A1A0 equals B1B0 (A1, B1 high bits), Match is 1 if same", "inputs": ["A1", "A0", "B1", "B0"], "outputs": {"Match": "((~(A1 ^ B1)) & (~(A0 ^ B0)))"}}
+{"id": "half_subtractor", "prompt": "do X minus Y for 1-bit inputs, give Diff and Borrow", "inputs": ["X", "Y"], "outputs": {"Diff": "(X ^ Y)", "Borrow": "((~X) & Y)"}}
+{"id": "gated_mux", "prompt": "pick D0 when Sel=0 or D1 when Sel=1 for Out, force 0 if Enable=0", "inputs": ["Enable", "Sel", "D0", "D1"], "outputs": {"Out": "(Enable & (((~Sel) & D0) | (Sel & D1)))"}}
+{"id": "one_hot_2to4", "prompt": "2-to-4 decoder for A1A0 (A1 high bit) to L0, L1, L2, L3", "inputs": ["A1", "A0"], "outputs": {"L0": "((~A1) & (~A0))", "L1": "((~A1) & A0)", "L2": "(A1 & (~A0))", "L3": "(A1 & A0)"}}
+{"id": "full_subtractor", "prompt": "subtract B and Bin from A (A - B - Bin), give Diff and Bout", "inputs": ["A", "B", "Bin"], "outputs": {"Diff": "((A ^ B) ^ Bin)", "Bout": "(((~A) & B) | ((~(A ^ B)) & Bin))"}}
+{"id": "priority_enc_4to2", "prompt": "priority encoder on I3..I0 (I3 highest), output 2-bit index Y1Y0 and Valid if any is 1", "inputs": ["I3", "I2", "I1", "I0"], "outputs": {"Y1": "(I3 | I2)", "Y0": "(I3 | ((~I2) & I1))", "Valid": "(((I3 | I2) | I1) | I0)"}}
+{"id": "demux_1to4", "prompt": "send Data to O0, O1, O2, or O3 using select S1S0 (S1 high bit), rest 0", "inputs": ["Data", "S1", "S0"], "outputs": {"O0": "(Data & ((~S1) & (~S0)))", "O1": "(Data & ((~S1) & S0))", "O2": "(Data & (S1 & (~S0)))", "O3": "(Data & (S1 & S0))"}}
+{"id": "quad_all_same", "prompt": "Unanimous is 1 only when R0, R1, R2, R3 are all 0 or all 1", "inputs": ["R0", "R1", "R2", "R3"], "outputs": {"Unanimous": "((((R0 & R1) & (R2 & R3))) | (~(((R0 | R1) | R2) | R3)))"}}
+{"id": "two_bit_inc", "prompt": "add 1 to 2-bit A1A0 (A1 high bit), output S1S0 and Carry", "inputs": ["A1", "A0"], "outputs": {"S0": "(~A0)", "S1": "(A1 ^ A0)", "Carry": "(A1 & A0)"}}
+{"id": "two_bit_dec", "prompt": "minus 1 from 2-bit A1A0 (A1 high bit), output D1D0 and Underflow if 00", "inputs": ["A1", "A0"], "outputs": {"D0": "(~A0)", "D1": "(~(A1 ^ A0))", "Underflow": "((~A1) & (~A0))"}}
+{"id": "bin_to_gray_3", "prompt": "3-bit binary B2B1B0 (B2 high bit) to gray code G2G1G0", "inputs": ["B2", "B1", "B0"], "outputs": {"G2": "B2", "G1": "(B2 ^ B1)", "G0": "(B1 ^ B0)"}}
+{"id": "gray_to_bin_3", "prompt": "3-bit gray code G2G1G0 (G2 high bit) to binary B2B1B0", "inputs": ["G2", "G1", "G0"], "outputs": {"B2": "G2", "B1": "(G2 ^ G1)", "B0": "((G2 ^ G1) ^ G0)"}}
+{"id": "one_bit_comp", "prompt": "1-bit compare A and B: Gt=1 if A>B, Eq=1 if A==B, Lt=1 if A<B", "inputs": ["A", "B"], "outputs": {"Gt": "(A & (~B))", "Eq": "(~(A ^ B))", "Lt": "((~A) & B)"}}
+{"id": "decoder_2to4_en", "prompt": "2-to-4 decoder on A1A0 (A1 high bit) with En: all 0 if En=0, else one-hot Y0..Y3", "inputs": ["En", "A1", "A0"], "outputs": {"Y0": "(En & ((~A1) & (~A0)))", "Y1": "(En & ((~A1) & A0))", "Y2": "(En & (A1 & (~A0)))", "Y3": "(En & (A1 & A0))"}}
+{"id": "decoder_3to8", "prompt": "3-to-8 decoder for A2A1A0 (A2 high bit) into D0..D7", "inputs": ["A2", "A1", "A0"], "outputs": {"D0": "(((~A2) & (~A1)) & (~A0))", "D1": "(((~A2) & (~A1)) & A0)", "D2": "(((~A2) & A1) & (~A0))", "D3": "(((~A2) & A1) & A0)", "D4": "((A2 & (~A1)) & (~A0))", "D5": "((A2 & (~A1)) & A0)", "D6": "((A2 & A1) & (~A0))", "D7": "((A2 & A1) & A0)"}}
+{"id": "alu_1bit_mini", "prompt": "1-bit alu on A, B: Out is A&B when Op=0, A^B when Op=1", "inputs": ["Op", "A", "B"], "outputs": {"Out": "(((~Op) & (A & B)) | (Op & (A ^ B)))"}}
+{"id": "two_bit_shl", "prompt": "shift 2-bit A1A0 (A1 high bit) left by 1: Out1=A0, Out0=0, Overflow=A1", "inputs": ["A1", "A0"], "outputs": {"Out1": "A0", "Out0": "0", "Overflow": "A1"}}
+{"id": "two_bit_shr", "prompt": "shift 2-bit A1A0 (A1 high bit) right by 1: Out1=0, Out0=A1, Dropped=A0", "inputs": ["A1", "A0"], "outputs": {"Out1": "0", "Out0": "A1", "Dropped": "A0"}}
+{"id": "two_bit_neg", "prompt": "twos complement of 2-bit A1A0 (A1 high bit) into N1N0", "inputs": ["A1", "A0"], "outputs": {"N0": "A0", "N1": "(A1 ^ A0)"}}
+{"id": "exact_one_of_three", "prompt": "OnlyOne is 1 when strictly 1 of X, Y, Z is 1", "inputs": ["X", "Y", "Z"], "outputs": {"OnlyOne": "(((X & (~Y)) & (~Z)) | (((~X) & Y) & (~Z)) | (((~X) & (~Y)) & Z))"}}
+{"id": "tie_breaker_vote", "prompt": "Pass is 1 if J1=1 and at least one of J2,J3,J4 is 1, or if J2,J3,J4 are all 1", "inputs": ["J1", "J2", "J3", "J4"], "outputs": {"Pass": "((J1 & ((J2 | J3) | J4)) | ((J2 & J3) & J4))"}}
+{"id": "four_bit_even_check", "prompt": "Even is 1 if even number of B3, B2, B1, B0 are 1", "inputs": ["B3", "B2", "B1", "B0"], "outputs": {"Even": "(~(((B3 ^ B2) ^ B1) ^ B0))"}}
+{"id": "strict_less_2bit", "prompt": "check if 2-bit A1A0 < B1B0 (A1, B1 high bits), Less is 1 if true", "inputs": ["A1", "A0", "B1", "B0"], "outputs": {"Less": "(((~A1) & B1) | ((~(A1 ^ B1)) & ((~A0) & B0)))"}}
+{"id": "mux_4to1", "prompt": "4-to-1 mux: select D0..D3 for Out using S1S0 (00=D0, 01=D1, 10=D2, 11=D3)", "inputs": ["S1", "S0", "D0", "D1", "D2", "D3"], "outputs": {"Out": "((((((~S1) & (~S0)) & D0) | (((~S1) & S0) & D1)) | ((S1 & (~S0)) & D2)) | ((S1 & S0) & D3))"}}
+{"id": "majority_3bit", "prompt": "Healthy is 1 if 2 or more of F1, F2, F3 are 1", "inputs": ["F1", "F2", "F3"], "outputs": {"Healthy": "(((F1 & F2) | (F2 & F3)) | (F1 & F3))"}}
+{"id": "two_bit_adder", "prompt": "add 2-bit A1A0 and B1B0 (A1, B1 high bits), output S1S0 and Cout", "inputs": ["A1", "A0", "B1", "B0"], "outputs": {"S0": "(A0 ^ B0)", "S1": "((A1 ^ B1) ^ (A0 & B0))", "Cout": "((A1 & B1) | ((A1 ^ B1) & (A0 & B0)))"}}
+{"id": "two_bit_gt_eq", "prompt": "compare 2-bit A1A0 and B1B0 (A1, B1 high bits): Gt=1 if A>B, Eq=1 if A==B", "inputs": ["A1", "A0", "B1", "B0"], "outputs": {"Gt": "((A1 & (~B1)) | ((~(A1 ^ B1)) & (A0 & (~B0))))", "Eq": "((~(A1 ^ B1)) & (~(A0 ^ B0)))"}}
+{"id": "bcd_valid_check", "prompt": "check if 4-bit N3N2N1N0 (N3 high bit) is 0 to 9, output ValidBCD", "inputs": ["N3", "N2", "N1", "N0"], "outputs": {"ValidBCD": "(~(N3 & (N2 | N1)))"}}
+{"id": "exact_two_of_four", "prompt": "Balanced is 1 only when strictly 2 of V1, V2, V3, V4 are 1", "inputs": ["V1", "V2", "V3", "V4"], "outputs": {"Balanced": "((((((V1 & V2) & (~V3)) & (~V4)) | (((V1 & (~V2)) & V3) & (~V4))) | (((V1 & (~V2)) & (~V3)) & V4)) | (((((~V1) & V2) & V3) & (~V4)) | ((((~V1) & V2) & (~V3)) & V4)) | ((((~V1) & (~V2)) & V3) & V4))"}}
+{"id": "five_bit_odd_parity", "prompt": "Odd is 1 when odd count of B4, B3, B2, B1, B0 are 1", "inputs": ["B4", "B3", "B2", "B1", "B0"], "outputs": {"Odd": "((((B4 ^ B3) ^ B2) ^ B1) ^ B0)"}}
+{"id": "six_bit_even_parity", "prompt": "Even is 1 when even count of B5..B0 are 1", "inputs": ["B5", "B4", "B3", "B2", "B1", "B0"], "outputs": {"Even": "(~(((((B5 ^ B4) ^ B3) ^ B2) ^ B1) ^ B0))"}}
+{"id": "majority_5bit", "prompt": "Maj is 1 if 3 or more of A, B, C, D, E are 1", "inputs": ["A", "B", "C", "D", "E"], "outputs": {"Maj": "((((((((((A & B) & C) | ((A & B) & D)) | ((A & B) & E)) | ((A & C) & D)) | ((A & C) & E)) | ((A & D) & E)) | ((B & C) & D)) | ((B & C) & E)) | (((B & D) & E) | ((C & D) & E)))"}}
+{"id": "two_bit_mult", "prompt": "multiply 2-bit A1A0 and B1B0 (A1, B1 high bits) into 4-bit product P3P2P1P0", "inputs": ["A1", "A0", "B1", "B0"], "outputs": {"P0": "(A0 & B0)", "P1": "((A1 & B0) ^ (A0 & B1))", "P2": "((A1 & B1) & (~(A0 & B0)))", "P3": "((A1 & B1) & (A0 & B0))"}}
+{"id": "two_bit_sub_full", "prompt": "subtract 2-bit B1B0 from A1A0 (A - B, A1 and B1 high bits), give D1D0 and Borrow", "inputs": ["A1", "A0", "B1", "B0"], "outputs": {"D0": "(A0 ^ B0)", "D1": "((A1 ^ B1) ^ ((~A0) & B0))", "Borrow": "(((~A1) & B1) | ((~(A1 ^ B1)) & ((~A0) & B0)))"}}
+{"id": "dual_mux_2to1", "prompt": "2-bit 2-to-1 mux: output A1A0 on Y1Y0 when Sel=0, or B1B0 when Sel=1", "inputs": ["Sel", "A1", "A0", "B1", "B0"], "outputs": {"Y1": "(((~Sel) & A1) | (Sel & B1))", "Y0": "(((~Sel) & A0) | (Sel & B0))"}}

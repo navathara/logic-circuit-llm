@@ -1,0 +1,3 @@
+{"id": "half_adder", "prompt": "Design a half adder with inputs A and B. It should output Sum and Carry.", "inputs": ["A", "B"], "outputs": {"Sum": "A ^ B", "Carry": "A & B"}}
+{"id": "full_adder", "prompt": "Design a full adder with inputs A, B and Cin. It should output Sum and Cout.", "inputs": ["A", "B", "Cin"], "outputs": {"Sum": "A ^ B ^ Cin", "Cout": "(A & B) | (Cin & (A ^ B))"}}
+{"id": "mux_2to1", "prompt": "Design a 2-to-1 multiplexer: output Y equals A when S is 0 and B when S is 1.", "inputs": ["S", "A", "B"], "outputs": {"Y": "((~S) & A) | (S & B)"}}
