@@ -84,18 +84,72 @@ def load_model(model_id, adapter):
         sys.exit("Could not load the model. Errors:\n" + "\n".join(errors))
 
     if adapter:
-        from peft import PeftModel
-        model = PeftModel.from_pretrained(model, adapter)
-        lora_b = [p for n, p in model.named_parameters() if "lora_B" in n]
-        if not lora_b:
-            sys.exit("The adapter did not attach: no LoRA weights were found in the model.")
-        if all(float(p.abs().sum()) == 0.0 for p in lora_b):
-            print("WARNING: every LoRA B matrix is zero, so the adapter's trained weights did NOT load. "
-                  "Results would just equal the base model. Do not trust this run.")
-        else:
-            print(f"Adapter attached: {len(lora_b)} LoRA matrices with trained (non-zero) weights.")
+        model = attach_adapter(model, adapter)
     model.eval()
     return tokenizer, model
+
+
+def rename_keys(keys):
+    """Map adapter tensor names saved from the multimodal wrapper onto the text-only model."""
+    return {k: k.replace(".language_model.", ".") for k in keys}
+
+
+def prepare_adapter(adapter_dir):
+    """Write a copy of the adapter with '.language_model.' removed from tensor names; return its path."""
+    import shutil
+    from safetensors import safe_open
+    from safetensors.torch import save_file
+
+    src_dir = Path(adapter_dir)
+    weights = src_dir / "adapter_model.safetensors"
+    if not weights.exists():
+        return adapter_dir
+    tensors, changed = {}, 0
+    with safe_open(str(weights), framework="pt") as f:
+        mapping = rename_keys(list(f.keys()))
+        for old, new in mapping.items():
+            changed += old != new
+            tensors[new] = f.get_tensor(old)
+    if not changed:
+        return adapter_dir
+    out_dir = Path(str(src_dir).rstrip("/\\") + "_fixed")
+    out_dir.mkdir(exist_ok=True)
+    for other in src_dir.iterdir():
+        if other.is_file() and other.name != "adapter_model.safetensors":
+            shutil.copy(other, out_dir / other.name)
+    save_file(tensors, str(out_dir / "adapter_model.safetensors"), metadata={"format": "pt"})
+    print(f"Renamed {changed} tensor names in the adapter; fixed copy saved in {out_dir}/")
+    return str(out_dir)
+
+
+def attach_adapter(model, adapter):
+    """Attach a LoRA adapter and PROVE its trained weights loaded (they start at zero until loaded)."""
+    from peft import PeftModel
+
+    def trained(m):
+        lora_b = [p for n, p in m.named_parameters() if "lora_B" in n]
+        return len(lora_b), bool(lora_b) and any(float(p.abs().sum()) > 0.0 for p in lora_b)
+
+    peft_model = PeftModel.from_pretrained(model, adapter)
+    count, ok = trained(peft_model)
+    if ok:
+        print(f"Adapter attached: {count} LoRA matrices with trained (non-zero) weights.")
+        return peft_model
+
+    print("The adapter's weights did not load as-is. Trying again with '.language_model.' removed "
+          "from the tensor names ...")
+    base = peft_model.unload()
+    fixed = prepare_adapter(adapter)
+    if fixed == adapter:
+        sys.exit("ERROR: the adapter did not load and no renaming applies. Results would just equal "
+                 "the base model, so I am stopping. Paste this message back to me.")
+    peft_model = PeftModel.from_pretrained(base, fixed)
+    count, ok = trained(peft_model)
+    if not ok:
+        sys.exit("ERROR: the adapter still did not load after renaming. Stopping, because results would "
+                 "just equal the base model. Paste this message back to me.")
+    print(f"Adapter attached after renaming: {count} LoRA matrices with trained (non-zero) weights.")
+    return peft_model
 
 
 def generate_all(tokenizer, model, prompts, thinking, max_new_tokens, batch_size):

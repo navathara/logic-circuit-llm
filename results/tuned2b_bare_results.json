@@ -1,0 +1,952 @@
+[
+  {
+    "valid": true,
+    "equivalent": true,
+    "reason": "truth table matches",
+    "mismatches": [],
+    "id": "vault_override"
+  },
+  {
+    "valid": true,
+    "equivalent": false,
+    "mismatches": [
+      {
+        "inputs": {
+          "P1": 1,
+          "P2": 0
+        },
+        "output": "Fault",
+        "expected": 1,
+        "got": 0
+      }
+    ],
+    "reason": "truth table mismatch (1 wrong output bits)",
+    "id": "sensor_disagree"
+  },
+  {
+    "valid": true,
+    "equivalent": true,
+    "reason": "truth table matches",
+    "mismatches": [],
+    "id": "all_clear_bar"
+  },
+  {
+    "valid": false,
+    "equivalent": false,
+    "reason": "gate g2 reads unknown signal 'Active'",
+    "mismatches": [],
+    "id": "invert_status"
+  },
+  {
+    "valid": true,
+    "equivalent": true,
+    "reason": "truth table matches",
+    "mismatches": [],
+    "id": "dual_key_launch"
+  },
+  {
+    "valid": true,
+    "equivalent": true,
+    "reason": "truth table matches",
+    "mismatches": [],
+    "id": "any_door_ajar"
+  },
+  {
+    "valid": false,
+    "equivalent": false,
+    "reason": "unknown gate type 'EQ'",
+    "mismatches": [],
+    "id": "both_rails_good"
+  },
+  {
+    "valid": false,
+    "equivalent": false,
+    "reason": "each gate needs id, type and inputs",
+    "mismatches": [],
+    "id": "nand_interlock"
+  },
+  {
+    "valid": true,
+    "equivalent": false,
+    "mismatches": [
+      {
+        "inputs": {
+          "S0": 0,
+          "S1": 0,
+          "S2": 0
+        },
+        "output": "OddHigh",
+        "expected": 0,
+        "got": 1
+      },
+      {
+        "inputs": {
+          "S0": 0,
+          "S1": 0,
+          "S2": 1
+        },
+        "output": "OddHigh",
+        "expected": 1,
+        "got": 0
+      },
+      {
+        "inputs": {
+          "S0": 0,
+          "S1": 1,
+          "S2": 0
+        },
+        "output": "OddHigh",
+        "expected": 1,
+        "got": 0
+      }
+    ],
+    "reason": "truth table mismatch (5 wrong output bits)",
+    "id": "three_wire_odd"
+  },
+  {
+    "valid": true,
+    "equivalent": true,
+    "reason": "truth table matches",
+    "mismatches": [],
+    "id": "three_and_gate"
+  },
+  {
+    "valid": true,
+    "equivalent": true,
+    "reason": "truth table matches",
+    "mismatches": [],
+    "id": "not_a_or_b"
+  },
+  {
+    "valid": true,
+    "equivalent": false,
+    "mismatches": [
+      {
+        "inputs": {
+          "P": 0,
+          "Q": 0
+        },
+        "output": "Zero",
+        "expected": 1,
+        "got": 0
+      },
+      {
+        "inputs": {
+          "P": 0,
+          "Q": 1
+        },
+        "output": "Zero",
+        "expected": 0,
+        "got": 1
+      }
+    ],
+    "reason": "truth table mismatch (2 wrong output bits)",
+    "id": "both_zero_check"
+  },
+  {
+    "valid": true,
+    "equivalent": false,
+    "mismatches": [
+      {
+        "inputs": {
+          "A": 0,
+          "B": 1,
+          "C": 1
+        },
+        "output": "Even",
+        "expected": 1,
+        "got": 0
+      },
+      {
+        "inputs": {
+          "A": 1,
+          "B": 0,
+          "C": 1
+        },
+        "output": "Even",
+        "expected": 1,
+        "got": 0
+      },
+      {
+        "inputs": {
+          "A": 1,
+          "B": 1,
+          "C": 0
+        },
+        "output": "Even",
+        "expected": 1,
+        "got": 0
+      }
+    ],
+    "reason": "truth table mismatch (3 wrong output bits)",
+    "id": "three_even_parity"
+  },
+  {
+    "valid": false,
+    "equivalent": false,
+    "reason": "missing key 'gates'",
+    "mismatches": [],
+    "id": "pass_through_buf"
+  },
+  {
+    "valid": true,
+    "equivalent": true,
+    "reason": "truth table matches",
+    "mismatches": [],
+    "id": "only_c_high"
+  },
+  {
+    "valid": true,
+    "equivalent": false,
+    "mismatches": [],
+    "reason": "outputs ['A1A0', 'B1B0', 'Match'] do not match expected ['Match']",
+    "id": "two_bit_equal"
+  },
+  {
+    "valid": true,
+    "equivalent": false,
+    "mismatches": [
+      {
+        "inputs": {
+          "X": 0,
+          "Y": 0
+        },
+        "output": "Diff",
+        "expected": 0,
+        "got": 1
+      },
+      {
+        "inputs": {
+          "X": 0,
+          "Y": 1
+        },
+        "output": "Diff",
+        "expected": 1,
+        "got": 0
+      },
+      {
+        "inputs": {
+          "X": 0,
+          "Y": 1
+        },
+        "output": "Borrow",
+        "expected": 1,
+        "got": 0
+      }
+    ],
+    "reason": "truth table mismatch (5 wrong output bits)",
+    "id": "half_subtractor"
+  },
+  {
+    "valid": false,
+    "equivalent": false,
+    "reason": "gate g1 reads unknown signal 'D0'",
+    "mismatches": [],
+    "id": "gated_mux"
+  },
+  {
+    "valid": true,
+    "equivalent": true,
+    "reason": "truth table matches",
+    "mismatches": [],
+    "id": "one_hot_2to4"
+  },
+  {
+    "valid": true,
+    "equivalent": false,
+    "mismatches": [
+      {
+        "inputs": {
+          "A": 0,
+          "B": 0,
+          "Bin": 1
+        },
+        "output": "Diff",
+        "expected": 1,
+        "got": 0
+      },
+      {
+        "inputs": {
+          "A": 0,
+          "B": 0,
+          "Bin": 1
+        },
+        "output": "Bout",
+        "expected": 1,
+        "got": 0
+      },
+      {
+        "inputs": {
+          "A": 0,
+          "B": 1,
+          "Bin": 0
+        },
+        "output": "Diff",
+        "expected": 1,
+        "got": 0
+      }
+    ],
+    "reason": "truth table mismatch (7 wrong output bits)",
+    "id": "full_subtractor"
+  },
+  {
+    "valid": false,
+    "equivalent": false,
+    "reason": "invalid JSON: Expecting ',' delimiter: line 1 column 3688 (char 3687)",
+    "mismatches": [],
+    "id": "priority_enc_4to2"
+  },
+  {
+    "valid": true,
+    "equivalent": false,
+    "mismatches": [],
+    "reason": "inputs ['S0', 'S1'] do not match expected ['Data', 'S0', 'S1']",
+    "id": "demux_1to4"
+  },
+  {
+    "valid": true,
+    "equivalent": false,
+    "mismatches": [
+      {
+        "inputs": {
+          "R0": 1,
+          "R1": 1,
+          "R2": 1,
+          "R3": 1
+        },
+        "output": "Unanimous",
+        "expected": 1,
+        "got": 0
+      }
+    ],
+    "reason": "truth table mismatch (1 wrong output bits)",
+    "id": "quad_all_same"
+  },
+  {
+    "valid": false,
+    "equivalent": false,
+    "reason": "invalid JSON: Expecting ',' delimiter: line 1 column 3697 (char 3696)",
+    "mismatches": [],
+    "id": "two_bit_inc"
+  },
+  {
+    "valid": true,
+    "equivalent": false,
+    "mismatches": [
+      {
+        "inputs": {
+          "A1": 0,
+          "A0": 0
+        },
+        "output": "D1",
+        "expected": 1,
+        "got": 0
+      },
+      {
+        "inputs": {
+          "A1": 1,
+          "A0": 0
+        },
+        "output": "D0",
+        "expected": 1,
+        "got": 0
+      }
+    ],
+    "reason": "truth table mismatch (2 wrong output bits)",
+    "id": "two_bit_dec"
+  },
+  {
+    "valid": true,
+    "equivalent": false,
+    "mismatches": [
+      {
+        "inputs": {
+          "B2": 0,
+          "B1": 0,
+          "B0": 0
+        },
+        "output": "G1",
+        "expected": 0,
+        "got": 1
+      },
+      {
+        "inputs": {
+          "B2": 0,
+          "B1": 0,
+          "B0": 0
+        },
+        "output": "G0",
+        "expected": 0,
+        "got": 1
+      },
+      {
+        "inputs": {
+          "B2": 0,
+          "B1": 0,
+          "B0": 1
+        },
+        "output": "G0",
+        "expected": 1,
+        "got": 0
+      }
+    ],
+    "reason": "truth table mismatch (12 wrong output bits)",
+    "id": "bin_to_gray_3"
+  },
+  {
+    "valid": true,
+    "equivalent": false,
+    "mismatches": [
+      {
+        "inputs": {
+          "G2": 0,
+          "G1": 0,
+          "G0": 0
+        },
+        "output": "B2",
+        "expected": 0,
+        "got": 1
+      },
+      {
+        "inputs": {
+          "G2": 0,
+          "G1": 0,
+          "G0": 0
+        },
+        "output": "B1",
+        "expected": 0,
+        "got": 1
+      },
+      {
+        "inputs": {
+          "G2": 0,
+          "G1": 0,
+          "G0": 0
+        },
+        "output": "B0",
+        "expected": 0,
+        "got": 1
+      }
+    ],
+    "reason": "truth table mismatch (14 wrong output bits)",
+    "id": "gray_to_bin_3"
+  },
+  {
+    "valid": false,
+    "equivalent": false,
+    "reason": "invalid JSON: Expecting ',' delimiter: line 1 column 3684 (char 3683)",
+    "mismatches": [],
+    "id": "one_bit_comp"
+  },
+  {
+    "valid": false,
+    "equivalent": false,
+    "reason": "invalid JSON: Expecting ',' delimiter: line 1 column 3751 (char 3750)",
+    "mismatches": [],
+    "id": "decoder_2to4_en"
+  },
+  {
+    "valid": false,
+    "equivalent": false,
+    "reason": "invalid JSON: Expecting ',' delimiter: line 1 column 3714 (char 3713)",
+    "mismatches": [],
+    "id": "decoder_3to8"
+  },
+  {
+    "valid": false,
+    "equivalent": false,
+    "reason": "output Op reads unknown signal 'Op'",
+    "mismatches": [],
+    "id": "alu_1bit_mini"
+  },
+  {
+    "valid": true,
+    "equivalent": false,
+    "mismatches": [
+      {
+        "inputs": {
+          "A1": 0,
+          "A0": 0
+        },
+        "output": "Out0",
+        "expected": 0,
+        "got": 1
+      },
+      {
+        "inputs": {
+          "A1": 1,
+          "A0": 0
+        },
+        "output": "Out0",
+        "expected": 0,
+        "got": 1
+      },
+      {
+        "inputs": {
+          "A1": 1,
+          "A0": 0
+        },
+        "output": "Overflow",
+        "expected": 1,
+        "got": 0
+      }
+    ],
+    "reason": "truth table mismatch (5 wrong output bits)",
+    "id": "two_bit_shl"
+  },
+  {
+    "valid": false,
+    "equivalent": false,
+    "reason": "invalid JSON: Expecting ',' delimiter: line 1 column 3739 (char 3738)",
+    "mismatches": [],
+    "id": "two_bit_shr"
+  },
+  {
+    "valid": true,
+    "equivalent": false,
+    "mismatches": [
+      {
+        "inputs": {
+          "A1": 0,
+          "A0": 0
+        },
+        "output": "N0",
+        "expected": 0,
+        "got": 1
+      },
+      {
+        "inputs": {
+          "A1": 0,
+          "A0": 0
+        },
+        "output": "N1",
+        "expected": 0,
+        "got": 1
+      },
+      {
+        "inputs": {
+          "A1": 0,
+          "A0": 1
+        },
+        "output": "N1",
+        "expected": 1,
+        "got": 0
+      }
+    ],
+    "reason": "truth table mismatch (5 wrong output bits)",
+    "id": "two_bit_neg"
+  },
+  {
+    "valid": true,
+    "equivalent": false,
+    "mismatches": [
+      {
+        "inputs": {
+          "X": 0,
+          "Y": 0,
+          "Z": 1
+        },
+        "output": "OnlyOne",
+        "expected": 1,
+        "got": 0
+      },
+      {
+        "inputs": {
+          "X": 0,
+          "Y": 1,
+          "Z": 0
+        },
+        "output": "OnlyOne",
+        "expected": 1,
+        "got": 0
+      },
+      {
+        "inputs": {
+          "X": 1,
+          "Y": 0,
+          "Z": 0
+        },
+        "output": "OnlyOne",
+        "expected": 1,
+        "got": 0
+      }
+    ],
+    "reason": "truth table mismatch (4 wrong output bits)",
+    "id": "exact_one_of_three"
+  },
+  {
+    "valid": true,
+    "equivalent": false,
+    "mismatches": [
+      {
+        "inputs": {
+          "J1": 0,
+          "J2": 1,
+          "J3": 1,
+          "J4": 1
+        },
+        "output": "Pass",
+        "expected": 1,
+        "got": 0
+      },
+      {
+        "inputs": {
+          "J1": 1,
+          "J2": 0,
+          "J3": 0,
+          "J4": 0
+        },
+        "output": "Pass",
+        "expected": 0,
+        "got": 1
+      }
+    ],
+    "reason": "truth table mismatch (2 wrong output bits)",
+    "id": "tie_breaker_vote"
+  },
+  {
+    "valid": true,
+    "equivalent": false,
+    "mismatches": [
+      {
+        "inputs": {
+          "B3": 0,
+          "B2": 0,
+          "B1": 1,
+          "B0": 1
+        },
+        "output": "Even",
+        "expected": 1,
+        "got": 0
+      },
+      {
+        "inputs": {
+          "B3": 0,
+          "B2": 1,
+          "B1": 0,
+          "B0": 1
+        },
+        "output": "Even",
+        "expected": 1,
+        "got": 0
+      },
+      {
+        "inputs": {
+          "B3": 0,
+          "B2": 1,
+          "B1": 1,
+          "B0": 0
+        },
+        "output": "Even",
+        "expected": 1,
+        "got": 0
+      }
+    ],
+    "reason": "truth table mismatch (7 wrong output bits)",
+    "id": "four_bit_even_check"
+  },
+  {
+    "valid": true,
+    "equivalent": false,
+    "mismatches": [],
+    "reason": "outputs ['A1A0 < B1B0'] do not match expected ['Less']",
+    "id": "strict_less_2bit"
+  },
+  {
+    "valid": true,
+    "equivalent": false,
+    "mismatches": [
+      {
+        "inputs": {
+          "S1": 0,
+          "S0": 0,
+          "D0": 0,
+          "D1": 0,
+          "D2": 0,
+          "D3": 0
+        },
+        "output": "Out",
+        "expected": 0,
+        "got": 1
+      },
+      {
+        "inputs": {
+          "S1": 0,
+          "S0": 0,
+          "D0": 0,
+          "D1": 0,
+          "D2": 0,
+          "D3": 1
+        },
+        "output": "Out",
+        "expected": 0,
+        "got": 1
+      },
+      {
+        "inputs": {
+          "S1": 0,
+          "S0": 0,
+          "D0": 0,
+          "D1": 0,
+          "D2": 1,
+          "D3": 0
+        },
+        "output": "Out",
+        "expected": 0,
+        "got": 1
+      }
+    ],
+    "reason": "truth table mismatch (31 wrong output bits)",
+    "id": "mux_4to1"
+  },
+  {
+    "valid": true,
+    "equivalent": false,
+    "mismatches": [
+      {
+        "inputs": {
+          "F1": 0,
+          "F2": 0,
+          "F3": 1
+        },
+        "output": "Healthy",
+        "expected": 0,
+        "got": 1
+      },
+      {
+        "inputs": {
+          "F1": 0,
+          "F2": 1,
+          "F3": 0
+        },
+        "output": "Healthy",
+        "expected": 0,
+        "got": 1
+      },
+      {
+        "inputs": {
+          "F1": 1,
+          "F2": 0,
+          "F3": 0
+        },
+        "output": "Healthy",
+        "expected": 0,
+        "got": 1
+      }
+    ],
+    "reason": "truth table mismatch (3 wrong output bits)",
+    "id": "majority_3bit"
+  },
+  {
+    "valid": false,
+    "equivalent": false,
+    "reason": "invalid JSON: Expecting ',' delimiter: line 1 column 3623 (char 3622)",
+    "mismatches": [],
+    "id": "two_bit_adder"
+  },
+  {
+    "valid": false,
+    "equivalent": false,
+    "reason": "invalid JSON: Expecting ',' delimiter: line 1 column 3688 (char 3687)",
+    "mismatches": [],
+    "id": "two_bit_gt_eq"
+  },
+  {
+    "valid": false,
+    "equivalent": false,
+    "reason": "invalid JSON: Expecting ',' delimiter: line 1 column 3687 (char 3686)",
+    "mismatches": [],
+    "id": "bcd_valid_check"
+  },
+  {
+    "valid": true,
+    "equivalent": false,
+    "mismatches": [
+      {
+        "inputs": {
+          "V1": 0,
+          "V2": 0,
+          "V3": 1,
+          "V4": 1
+        },
+        "output": "Balanced",
+        "expected": 1,
+        "got": 0
+      },
+      {
+        "inputs": {
+          "V1": 0,
+          "V2": 1,
+          "V3": 0,
+          "V4": 1
+        },
+        "output": "Balanced",
+        "expected": 1,
+        "got": 0
+      },
+      {
+        "inputs": {
+          "V1": 0,
+          "V2": 1,
+          "V3": 1,
+          "V4": 0
+        },
+        "output": "Balanced",
+        "expected": 1,
+        "got": 0
+      }
+    ],
+    "reason": "truth table mismatch (7 wrong output bits)",
+    "id": "exact_two_of_four"
+  },
+  {
+    "valid": true,
+    "equivalent": false,
+    "mismatches": [
+      {
+        "inputs": {
+          "B4": 0,
+          "B3": 0,
+          "B2": 0,
+          "B1": 0,
+          "B0": 0
+        },
+        "output": "Odd",
+        "expected": 0,
+        "got": 1
+      },
+      {
+        "inputs": {
+          "B4": 0,
+          "B3": 0,
+          "B2": 0,
+          "B1": 0,
+          "B0": 1
+        },
+        "output": "Odd",
+        "expected": 1,
+        "got": 0
+      },
+      {
+        "inputs": {
+          "B4": 0,
+          "B3": 0,
+          "B2": 0,
+          "B1": 1,
+          "B0": 0
+        },
+        "output": "Odd",
+        "expected": 1,
+        "got": 0
+      }
+    ],
+    "reason": "truth table mismatch (17 wrong output bits)",
+    "id": "five_bit_odd_parity"
+  },
+  {
+    "valid": false,
+    "equivalent": false,
+    "reason": "invalid JSON: Expecting ',' delimiter: line 1 column 3652 (char 3651)",
+    "mismatches": [],
+    "id": "six_bit_even_parity"
+  },
+  {
+    "valid": true,
+    "equivalent": false,
+    "mismatches": [
+      {
+        "inputs": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 1
+        },
+        "output": "Maj",
+        "expected": 0,
+        "got": 1
+      },
+      {
+        "inputs": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 1,
+          "E": 0
+        },
+        "output": "Maj",
+        "expected": 0,
+        "got": 1
+      },
+      {
+        "inputs": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 1,
+          "E": 1
+        },
+        "output": "Maj",
+        "expected": 0,
+        "got": 1
+      }
+    ],
+    "reason": "truth table mismatch (15 wrong output bits)",
+    "id": "majority_5bit"
+  },
+  {
+    "valid": true,
+    "equivalent": false,
+    "mismatches": [
+      {
+        "inputs": {
+          "A1": 1,
+          "A0": 0,
+          "B1": 0,
+          "B0": 1
+        },
+        "output": "P1",
+        "expected": 1,
+        "got": 0
+      },
+      {
+        "inputs": {
+          "A1": 1,
+          "A0": 0,
+          "B1": 0,
+          "B0": 1
+        },
+        "output": "P2",
+        "expected": 0,
+        "got": 1
+      },
+      {
+        "inputs": {
+          "A1": 1,
+          "A0": 0,
+          "B1": 1,
+          "B0": 0
+        },
+        "output": "P2",
+        "expected": 1,
+        "got": 0
+      }
+    ],
+    "reason": "truth table mismatch (12 wrong output bits)",
+    "id": "two_bit_mult"
+  },
+  {
+    "valid": false,
+    "equivalent": false,
+    "reason": "missing key 'gates'",
+    "mismatches": [],
+    "id": "two_bit_sub_full"
+  },
+  {
+    "valid": true,
+    "equivalent": false,
+    "mismatches": [],
+    "reason": "outputs ['A1A0', 'Y0', 'Y1'] do not match expected ['Y0', 'Y1']",
+    "id": "dual_mux_2to1"
+  }
+]
